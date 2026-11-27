@@ -13,6 +13,7 @@ import { defaultGenerationOptions, normalizeGenerationOptions, type GenerationOp
 import { workbenchMessageOptions } from "@workbench/components/ui/sonner";
 import { NEW_API_URL } from "@workbench/constant/env";
 import { callScriptsReady, listCallScripts, updateCallScripts, useCallScriptStore } from "./use-call-script-store";
+import { findLegacyOfficialChannel } from "./legacy-channel-migration";
 import type { ModelChannel, ModelGroup, ChannelModel } from "@infinite-canvas/shared/channels";
 import type { CallScript, ModelCapability } from "@infinite-canvas/shared/models";
 import type { AgentModelSettings, ModelCall, ReasoningEffort } from "@infinite-canvas/shared/model-execution";
@@ -331,17 +332,18 @@ function readLegacyConfig(): Record<string, unknown> | null {
         throw new Error("旧版渠道配置无法读取，原始配置已保留；请先备份浏览器数据后再重试。");
     }
     const legacyChannels = config?.channels;
-    if (!config || !Array.isArray(legacyChannels) || !legacyChannels.some((item) => item && typeof item === "object" && (item as { id?: string }).id === OFFICIAL_CHANNEL_ID)) {
-        throw new Error("旧版渠道配置格式无法识别，原始配置已保留；请先备份浏览器数据后再重试。");
+    if (!config || !Array.isArray(legacyChannels)) {
+        throw new Error("旧版配置结构无法读取，原始配置已保留；请先备份浏览器数据后再重试。");
     }
     return config;
 }
 
 async function migrateLegacyOfficialChannel(config: Record<string, unknown>): Promise<ModelChannel[]> {
     const legacyChannels = config.channels as Array<Record<string, unknown>>;
-    const legacy = legacyChannels.find((item) => item && item.id === OFFICIAL_CHANNEL_ID) as {
+    const legacy = findLegacyOfficialChannel(legacyChannels, OFFICIAL_CHANNEL_ID, NEW_API_URL) as {
         name?: string; apiKey?: string; models?: Array<{ name?: string; capability?: ModelCapability; script?: string }>; groups?: Array<{ apiKey?: string; models?: Array<{ name?: string; capability?: ModelCapability }> }>;
     } | undefined;
+    if (!legacy) return defaultConfig.channels;
     const candidateModels = legacy?.models || legacy?.groups?.[0]?.models;
     const legacyModels = Array.isArray(candidateModels) ? candidateModels : [];
     await callScriptsReady;

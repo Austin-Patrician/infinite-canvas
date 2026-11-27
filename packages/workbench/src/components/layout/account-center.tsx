@@ -75,10 +75,12 @@ export function AccountCenter() {
     return <div className="grid gap-4">
         <section className="rounded-lg border border-(--channel-line) p-4">
             <h2 className="m-0 text-sm font-semibold">帐号与密钥</h2>
-            <ol className="mt-3 grid gap-2 pl-5 text-sm text-(--channel-secondary)">
-                <li>前往官方服务创建帐号。 <a className="inline-flex items-center gap-1 text-primary" href={NEW_API_BASE_URL} target="_blank" rel="noreferrer">打开官网<ExternalLink aria-hidden className="size-3.5" /></a></li>
-                <li>创建 API Key。 <a className="inline-flex items-center gap-1 text-primary" href={NEW_API_KEYS_URL} target="_blank" rel="noreferrer">管理密钥<ExternalLink aria-hidden className="size-3.5" /></a></li>
-                <li>将密钥粘贴到下方并保存。</li>
+            <ol className="mt-3 grid gap-2 pl-5 text-sm leading-6 text-(--channel-secondary) marker:font-semibold marker:text-primary">
+                <li>前往官方服务创建帐号：<a className="inline-flex items-center gap-1 text-primary" href={NEW_API_BASE_URL} target="_blank" rel="noreferrer">打开官网<ExternalLink aria-hidden className="size-3.5" /></a></li>
+                <li>创建 API Key：<a className="inline-flex items-center gap-1 text-primary" href={NEW_API_KEYS_URL} target="_blank" rel="noreferrer">管理密钥<ExternalLink aria-hidden className="size-3.5" /></a></li>
+                <li>创建密钥时，将分组选择为 <strong className="font-semibold text-foreground">【生图】特惠</strong>。</li>
+                <li>将密钥粘贴到下方并点击「保存密钥」。</li>
+                <li><strong className="font-semibold text-foreground">备注：</strong>充值余额请前往 <a className="inline-flex items-center gap-1 text-primary" href={`${NEW_API_BASE_URL}/wallet`} target="_blank" rel="noreferrer">官方充值页面<ExternalLink aria-hidden className="size-3.5" /></a>。</li>
             </ol>
         </section>
         {error ? <div role="alert" className="rounded-md border border-destructive/40 p-3 text-sm text-destructive">{error}</div> : null}

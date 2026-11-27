@@ -1,4 +1,4 @@
-import { Bot, CircleAlert, Download, HardDrive, KeyRound, MessageSquareText, Network, Palette, Pencil, Puzzle, Server, Settings2, SlidersHorizontal, Upload, X } from "lucide-react";
+import { CircleAlert, Download, HardDrive, KeyRound, MessageSquareText, Network, Palette, Pencil, Server, Settings2, SlidersHorizontal, Upload, X } from "lucide-react";
 import { Dialog, Tabs } from "radix-ui";
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { toast } from "sonner";
@@ -16,11 +16,9 @@ import { listCallScripts, useCallScriptStore } from "@workbench/stores/use-call-
 import { ConfigAppearance } from "./config-appearance";
 import { ConfigChannels } from "./config-channels";
 import { AccountCenter } from "./account-center";
-import { ConfigExternalAgent } from "./config-external-agent";
 import { ConfigLocalProxy } from "./config-local-proxy";
 import { ConfigLocalStorage } from "./config-local-storage";
 import { ConfigObjectStorage } from "./config-object-storage";
-import { ConfigPlugins } from "./config-plugins";
 import { ConfigPreferences } from "./config-preferences";
 import { ConfigPromptSources } from "./config-prompt-sources";
 import styles from "./app-config-modal.module.css";
@@ -29,8 +27,6 @@ type SettingsTab = { id: string; title: string; icon: ReactNode; page?: boolean;
 const allTabs: SettingsTab[] = [
     { id: "builtin:account", title: "帐号中心", icon: <KeyRound className="size-[18px]" />, Content: AccountCenter },
     { id: "builtin:channels", title: "渠道", icon: <SlidersHorizontal className="size-[18px]" />, page: true, Content: ConfigChannels },
-    { id: "builtin:external-agent", title: "Agent配置", icon: <Bot className="size-[18px]" />, Content: ConfigExternalAgent },
-    { id: "builtin:plugins", title: "插件", icon: <Puzzle className="size-[18px]" />, page: true, Content: ConfigPlugins },
     { id: "builtin:appearance", title: "外观", icon: <Palette className="size-[18px]" />, Content: ConfigAppearance },
     { id: "builtin:local-proxy", title: "本地代理", icon: <Network className="size-[18px]" />, hidden: network.kind !== "browser", Content: ConfigLocalProxy },
     { id: "builtin:object-storage", title: "对象存储", icon: <Server className="size-[18px]" />, Content: ConfigObjectStorage },

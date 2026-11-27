@@ -2,7 +2,7 @@ import { create } from "zustand";
 
 import { fetchNewApiKeyUsage, type NewApiKeyUsage } from "@workbench/services/api/new-api";
 import { channels } from "@workbench/services/channels/runtime";
-import { OFFICIAL_CHANNEL_ID, OFFICIAL_GROUP_ID, useConfigStore, channelWrites, updateChannels, mergeChannelModels } from "@workbench/stores/use-config-store";
+import { OFFICIAL_CHANNEL_ID, OFFICIAL_GROUP_ID, useConfigStore, channelWrites, updateChannels, mergeChannelModels, createModelGroup } from "@workbench/stores/use-config-store";
 
 /** 开始创作前的账号可用性：ready 可以继续，另外两种都要引导去帐号中心。 */
 export type AccountUsability = "ready" | "missing-key" | "insufficient-quota";
